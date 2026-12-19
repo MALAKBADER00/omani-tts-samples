@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omani Arabic Text-to-Speech · Listen to the models</title>
+<meta name="description" content="Audio samples from a female and a male text-to-speech model fine-tuned for Omani Arabic, both with anonymised voices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark: #264653;
+    --teal: #2A9D8F;
+    --light: #DCEBE8;
+    --gold: #E9C46A;
+    --ink: #17191c;
+    --mute: #5f6670;
+    --line: #e3e7e6;
+    --bg: #f7f9f8;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.55 Inter, -apple-system, "Segoe UI", Arial, sans-serif; }
+
+  header { background: var(--dark); color: #fff; padding: 40px 20px 34px; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header .wrap { padding: 0; }
+  .eyebrow { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin: 0 0 10px; }
+  h1 { font-size: clamp(26px, 4.5vw, 38px); line-height: 1.15; margin: 0 0 12px; letter-spacing: -.01em; }
+  .lead { margin: 0; color: #d6e6e3; max-width: 720px; font-size: 17px; }
+
+  .facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .fact { background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.16); border-radius: 999px;
+    padding: 6px 14px; font-size: 14px; color: #fff; }
+  .fact b { color: var(--gold); font-weight: 600; }
+
+  main { padding: 28px 0 40px; }
+
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 18px; }
+  .controls span { color: var(--mute); font-size: 14px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); }
+  .seg button { border: 0; background: transparent; padding: 8px 14px; font: inherit; font-size: 14px; color: var(--ink); cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button[aria-pressed="true"] { background: var(--dark); color: #fff; }
+
+  .legend { display: flex; gap: 18px; font-size: 14px; color: var(--mute); margin-left: auto; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+  .dot.f { background: var(--teal); } .dot.m { background: var(--dark); }
+
+  .list { display: grid; gap: 14px; }
+  .item { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 14px;
+    display: grid; grid-template-columns: 34px 1fr; gap: 6px 14px; }
+  .num { grid-row: span 2; width: 34px; height: 34px; border-radius: 50%; background: var(--light); color: var(--dark);
+    font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+  .ar { font-family: "Noto Naskh Arabic", "Geeza Pro", "Arial", serif; font-size: 22px; line-height: 1.8;
+    direction: rtl; text-align: right; unicode-bidi: plaintext; margin: 0; }
+  .players { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+  .player { border-radius: 10px; padding: 8px 10px 6px; background: var(--bg); border-left: 4px solid var(--teal); }
+  .player.m { border-left-color: var(--dark); }
+  .player label { display: block; font-size: 13px; font-weight: 600; color: var(--mute); margin-bottom: 4px; }
+  audio { width: 100%; height: 36px; }
+  .missing { font-size: 13px; color: #a2463f; padding: 6px 0; }
+
+  .hide-f .player.f, .hide-m .player.m { display: none; }
+  .hide-f .players, .hide-m .players { grid-template-columns: 1fr; }
+
+
+  footer { border-top: 1px solid var(--line); padding: 22px 0 34px; color: var(--mute); font-size: 14px; }
+
+  @media (max-width: 640px) {
+    .players { grid-template-columns: 1fr; }
+    .legend { margin-left: 0; }
+    .ar { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Omani Arabic speech technology</p>
+    <h1>Listen to our Omani Arabic text-to-speech models</h1>
+    <p class="lead">Fifteen Omani sentences, each spoken by our fine-tuned text-to-speech models: a female model and a male model, both with anonymised voices. These are the same sentences that native listeners rated in our evaluation.</p>
+    <div class="facts">
+      <span class="fact">Model: <b>OmniVoice</b>, fine-tuned on Omani speech</span>
+      <span class="fact">Listener rating: <b>4.34</b> female model · <b>4.27</b> male model (out of 5)</span>
+      <span class="fact"><b>40</b> listeners, blind test</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="controls">
+    <span>Show:</span>
+    <div class="seg" role="group" aria-label="Which models to show">
+      <button type="button" data-show="both" aria-pressed="true">Both models</button>
+      <button type="button" data-show="f" aria-pressed="false">Female model</button>
+      <button type="button" data-show="m" aria-pressed="false">Male model</button>
+    </div>
+    <div class="legend">
+      <span><span class="dot f"></span>Female model</span>
+      <span><span class="dot m"></span>Male model</span>
+    </div>
+  </div>
+
+  <div class="list" id="list"></div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Malak Al Bahri</b> · Supervisor: <b>Dr Fatima Al Raisi</b>
+  </div>
+</footer>
+
+<script>
+  // The 15 evaluation sentences and their clip files (audio/female/… and audio/male/…).
+  const SENTENCES = [
+    ["الوالد قال لازم نوصل البلاد قبل المغرب عشان العزيمة، كل حد معزوم ما شاء الله، فتوقعوا بيكون زحمة و لازم نطلع من وقت", "clip_19.mp3", "clip_02.mp3"],
+    ["السعر خمسة وستين وهذا اوفر من العرض اللي قبله", "clip_03.mp3", "clip_10.mp3"],
+    ["تو مو ذي الحالة ياخي!! أنا مخبرنكم من أمس يا ولاد الحلال ما تسويو كْذاك، التو عاد ويش بيقولو الأوادم عنا", "clip_04.mp3", "clip_25.mp3"],
+    ["كان عندي ثلاث أسايمنتات ذي الweekend و نوبَه تراهن ما بَقْيَن فيني روح. الأسبوع الجاي finals وعاد أقوى فكة ان شاء الله", "clip_12.mp3", "clip_05.mp3"],
+    ["تريدي أرسللش الscreenshot عشان تشوفي المشكلة؟", "clip_06.mp3", "clip_29.mp3"],
+    ["الفين وتساطعش، وكل مرة اجي المحطة اتذكر هذي السنة", "clip_08.mp3", "clip_33.mp3"],
+    ["مكروفين في الدوام كَرَف العالمين، الواحد يبا إجازة و يسافر على طول بعد المَكَدّة ذي", "clip_18.mp3", "clip_11.mp3"],
+    ["السلطان هيثم جاي الباطنة اليوم، اسْمينا كلنا خرجنا من الفرحة، يعني تحس كأنه عيد ياخي. و موه ذاك التنظيم و الحالة! يوم للتاريخ الصراحة", "clip_34.mp3", "clip_13.mp3"],
+    ["تبغى نحجزه بإسمك؟", "clip_20.mp3", "clip_14.mp3"],
+    ["هذا الصبح لقيت الشارع مسكر بسبب التصليح، واضطريت آخذ طريق ثاني. الطريق البديل كان أطول، بس وصلت في الوقت.", "clip_36.mp3", "clip_15.mp3"],
+    ["بعد العشا، نرتب المجلس ونخلي المكان مرتب لين الصبح", "clip_21.mp3", "clip_24.mp3"],
+    ["قبل الظهر جاني اتصال من الورشة، وقالوا السيارة جاهزة. رحت استلمتها، وجربتها في الشارع وكل شي كان زين.", "clip_22.mp3", "clip_23.mp3"],
+    ["لا تخلي الجهاز قريب من الماي عشان ما يخترب", "clip_31.mp3", "clip_27.mp3"],
+    ["تو أبا أعرف، تخليوني أشتغل بعد الدوام حال ويش؟؟ أوين سوي الreport و سلمه حال الmanager!! تراه ما فاضلكم 24 ساعة", "clip_28.mp3", "clip_30.mp3"],
+    ["قبل شوية خلصت تنظيف السيارة، وبعدها نزل المطر. ضحكت على نفسي، لكن خليتها تنشف تحت المظلة.", "clip_35.mp3", "clip_32.mp3"],
+  ];
+
+  const list = document.getElementById("list");
+
+  function player(kind, label, file) {
+    const wrap = document.createElement("div");
+    wrap.className = "player " + kind;
+    const lab = document.createElement("label");
+    lab.textContent = label;
+    const audio = document.createElement("audio");
+    audio.controls = true;
+    audio.preload = "none";
+    audio.src = "audio/" + (kind === "f" ? "female" : "male") + "/" + file;
+    audio.addEventListener("error", () => {
+      const msg = document.createElement("div");
+      msg.className = "missing";
+      msg.textContent = "Audio not available yet (" + file + ")";
+      audio.replaceWith(msg);
+    });
+    wrap.append(lab, audio);
+    return wrap;
+  }
+
+  SENTENCES.forEach(([text, female, male], i) => {
+    const item = document.createElement("article");
+    item.className = "item";
+    const num = document.createElement("div");
+    num.className = "num";
+    num.textContent = i + 1;
+    const p = document.createElement("p");
+    p.className = "ar";
+    p.lang = "ar";
+    p.textContent = text;
+    const players = document.createElement("div");
+    players.className = "players";
+    players.append(player("f", "Female model", female), player("m", "Male model", male));
+    item.append(num, p, players);
+    list.append(item);
+  });
+
+  // Only one clip plays at a time.
+  document.addEventListener("play", (e) => {
+    document.querySelectorAll("audio").forEach((a) => { if (a !== e.target) a.pause(); });
+  }, true);
+
+  // Show both voices, or only one.
+  document.querySelectorAll(".seg button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      document.body.classList.toggle("hide-m", btn.dataset.show === "f");
+      document.body.classList.toggle("hide-f", btn.dataset.show === "m");
+    });
+  });
+</script>
+</body>
+</html>
